@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+.venv-kokoro/
+venv/
+work/
+renders/
+public/jobs/
+models/
+*.mp4
+*.mov
+*.wav
+!public/sfx/.gitkeep
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store

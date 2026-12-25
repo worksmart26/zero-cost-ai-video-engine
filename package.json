@@ -1,0 +1,22 @@
+{
+  "name": "zero-cost-ai-video-engine",
+  "version": "1.0.0",
+  "scripts": {
+    "render": "remotion render",
+    "studio": "remotion studio"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "gsap": "3.15.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2"
+  },
+  "license": "MIT",
+  "description": "Replace $100/mo AI video and voiceover subscriptions with a $0 local short-form pipeline."
+}

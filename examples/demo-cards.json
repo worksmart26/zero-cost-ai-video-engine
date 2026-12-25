@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "start": 0.5,
+      "end": 7.3,
+      "url": "zero-protocol.ai/studio",
+      "headline": "Faceless Wolf AI Shorts",
+      "subheadline": "Auto-cut. Word-synced captions. Motion cards.",
+      "bullets": [
+        "Dead air removed automatically",
+        "1–3 word synced captions",
+        "Animated browser UI cards"
+      ],
+      "cta": "Start Building",
+      "theme": "light"
+    }
+  ]
+}

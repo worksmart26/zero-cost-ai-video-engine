@@ -1,0 +1,6 @@
+auto-editor==31.13.0
+faster-whisper==1.2.1
+numpy==2.5.5
+
+# Optional local $0 voiceover (Kokoro-82M). Not required for editing or captions.
+# kokoro-onnx

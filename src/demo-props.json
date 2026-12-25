@@ -1,0 +1,121 @@
+{
+  "mode": "faceless",
+  "durationInSeconds": 10,
+  "captions": [
+    {
+      "word": "Build",
+      "start": 0.25,
+      "end": 0.62
+    },
+    {
+      "word": "a",
+      "start": 0.62,
+      "end": 0.78
+    },
+    {
+      "word": "faceless",
+      "start": 0.8,
+      "end": 1.45,
+      "emphasis": true
+    },
+    {
+      "word": "channel",
+      "start": 1.47,
+      "end": 2.05
+    },
+    {
+      "word": "that",
+      "start": 2.07,
+      "end": 2.3
+    },
+    {
+      "word": "ships",
+      "start": 2.32,
+      "end": 2.75
+    },
+    {
+      "word": "30+",
+      "start": 3.05,
+      "end": 3.45,
+      "emphasis": true
+    },
+    {
+      "word": "videos/mo",
+      "start": 3.45,
+      "end": 4.25,
+      "emphasis": true
+    },
+    {
+      "word": "with",
+      "start": 4.55,
+      "end": 4.85
+    },
+    {
+      "word": "auto",
+      "start": 4.87,
+      "end": 5.2
+    },
+    {
+      "word": "cuts",
+      "start": 5.22,
+      "end": 5.65
+    },
+    {
+      "word": "and",
+      "start": 5.95,
+      "end": 6.2
+    },
+    {
+      "word": "word-synced",
+      "start": 6.22,
+      "end": 6.85
+    },
+    {
+      "word": "captions",
+      "start": 6.87,
+      "end": 7.4
+    },
+    {
+      "word": "at",
+      "start": 7.7,
+      "end": 7.92
+    },
+    {
+      "word": "zero",
+      "start": 7.95,
+      "end": 8.35,
+      "emphasis": true
+    },
+    {
+      "word": "software",
+      "start": 8.35,
+      "end": 8.85,
+      "emphasis": true
+    },
+    {
+      "word": "cost",
+      "start": 8.85,
+      "end": 9.4,
+      "emphasis": true
+    }
+  ],
+  "cards": [
+    {
+      "start": 0.5,
+      "end": 7.3,
+      "url": "zero-protocol.ai/studio",
+      "headline": "Faceless Wolf AI Shorts",
+      "subheadline": "Auto-cut. Word-synced captions. Motion cards.",
+      "bullets": [
+        "Dead air removed automatically",
+        "1–3 word synced captions",
+        "Animated browser UI cards"
+      ],
+      "cta": "Start Building",
+      "theme": "light"
+    }
+  ],
+  "brand": {
+    "text": "WOLF · ZERO PROTOCOL"
+  }
+}
