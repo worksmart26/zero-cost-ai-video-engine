@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$0 AI Video Kit — Build Faceless AI Videos for $0/mo</title>
+<meta name="description" content="A free, local $0/mo stack for faceless AI short-form videos: local LLM scripts, voiceover, captions, rendering, and distribution. Paid done-for-you options available.">
+<meta property="og:title" content="$0 AI Video Kit — Build Faceless AI Videos for $0/mo">
+<meta property="og:description" content="Free local stack + walkthroughs from Zero Protocol AI / @GRDOFEDEN. Or skip the setup with a paid fast-track.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090d">
+<style>
+  :root {
+    --bg: #07090d;
+    --bg2: #0d1118;
+    --card: #111722;
+    --line: #222b3a;
+    --text: #eef2f7;
+    --muted: #9aa6b8;
+    --accent: #5ee0a0;
+    --accent2: #7aa7ff;
+    --gold: #f0c36a;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(900px 420px at 10% -10%, rgba(94,224,160,.12), transparent 60%),
+      radial-gradient(700px 380px at 100% 0%, rgba(122,167,255,.12), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  a { color: var(--accent2); }
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(7,9,13,.82);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .brand { font-weight: 700; letter-spacing: .02em; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .top-cta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 999px; padding: 10px 16px; font-weight: 650; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; font-size: 14px; line-height: 1.2;
+    transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn-primary { background: var(--accent); color: #062014; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn-blue { background: #1d2a44; color: #dce7ff; border-color: #31466d; }
+  .btn-gold { background: var(--gold); color: #241a05; }
+  .hero { padding: 48px 0 18px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  }
+  h1 { font-size: clamp(32px, 6vw, 58px); line-height: 1.05; margin: 12px 0 14px; letter-spacing: -0.03em; }
+  .lede { color: var(--muted); font-size: clamp(16px, 2.2vw, 19px); max-width: 680px; margin: 0 0 22px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  section { padding: 28px 0; }
+  h2 { font-size: clamp(22px, 3.4vw, 32px); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .strip {
+    display: grid; grid-template-columns: 1fr; gap: 10px;
+    background: linear-gradient(180deg, #121a16, #0e141c);
+    border: 1px solid #243528; border-radius: var(--radius); padding: 14px;
+  }
+  .strip a {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #0b1016; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; text-decoration: none; color: var(--text);
+  }
+  .strip a:hover { border-color: #3d5a48; }
+  .strip strong { display: block; font-size: 15px; }
+  .strip small { color: var(--muted); }
+  .price { color: var(--accent); font-weight: 800; white-space: nowrap; }
+  .offers { display: grid; gap: 14px; }
+  .offer {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .offer.featured { border-color: #3d5a48; box-shadow: inset 0 0 0 1px rgba(94,224,160,.15); }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+  .offer h3 { margin: 0; font-size: 20px; }
+  .offer p { margin: 0; color: var(--muted); }
+  .offer .btn { margin-top: auto; align-self: flex-start; }
+  .gate-wrap { position: relative; }
+  .gate {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+  }
+  .steps { display: grid; gap: 12px; margin-top: 8px; }
+  .step { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--bg2); }
+  .step h3 { margin: 0 0 8px; font-size: 16px; }
+  .step p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
+  input[type="text"] {
+    width: 100%; background: #080b10; color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px 12px; font-size: 15px;
+  }
+  .hint { min-height: 1.2em; color: var(--gold); font-size: 13px; margin: 8px 0 0; }
+  .kit { display: none; }
+  .kit.open { display: block; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+  .panel h3 { margin: 0 0 8px; }
+  pre {
+    position: relative; background: #080b10; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 14px 14px; overflow: auto; font-size: 13px; line-height: 1.5; color: #d7e2f0;
+  }
+  .copy {
+    position: absolute; top: 8px; right: 8px;
+    background: #182232; color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+    padding: 4px 8px; font-size: 12px; cursor: pointer;
+  }
+  .videos { display: grid; gap: 10px; }
+  .videos a {
+    display: block; text-decoration: none; color: var(--text);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg2);
+  }
+  .videos a:hover { border-color: #3a4d6b; }
+  .videos small { display: block; color: var(--muted); margin-top: 2px; }
+  ol.check { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; }
+  ol.check li {
+    counter-increment: step; display: grid; grid-template-columns: 36px 1fr; gap: 10px;
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  }
+  ol.check li::before {
+    content: counter(step); width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; background: #163024; color: var(--accent); font-weight: 800;
+  }
+  ol.check strong { display: block; }
+  ol.check span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  .note { font-size: 13px; color: var(--muted); }
+  @media (min-width: 760px) {
+    .strip { grid-template-columns: repeat(3, 1fr); }
+    .offers { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .videos { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top">Zero Protocol AI <span>· @GRDOFEDEN</span></a>
+    <div class="top-cta">
+      <a class="btn btn-ghost" href="#offers">Paid options</a>
+      <a class="btn btn-primary" href="https://buy.stripe.com/3cI8wQ6Z7gVDfjhbIR4Ni02" target="_blank" rel="noopener">$20 thumbnail</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Zero Protocol AI · @GRDOFEDEN</div>
+    <h1>$0 AI Video Kit — Build Faceless AI Videos for $0/mo</h1>
+    <p class="lede">A free local stack for scripting, voice, captions, and vertical renders — plus the walkthroughs. The free kit is behind a simple follow step. The paid fast-track buttons are never locked.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#free-kit">Get the free kit</a>
+      <a class="btn btn-ghost" href="#offers">Skip setup — see paid options</a>
+    </div>
+  </section>
+
+  <section aria-label="Paid fast-track">
+    <div class="strip">
+      <a href="https://buy.stripe.com/3cI8wQ6Z7gVDfjhbIR4Ni02" target="_blank" rel="noopener">
+        <span><strong>Custom viral thumbnail</strong><small>24h delivery · checkout stays open</small></span>
+        <span class="price">$20</span>
+      </a>
+      <a href="https://buy.stripe.com/fZudRadnv9tbefdbIR4Ni03" target="_blank" rel="noopener">
+        <span><strong>Short-form edit or 3-thumbnail sprint</strong><small>24h delivery · checkout stays open</small></span>
+        <span class="price">$50</span>
+      </a>
+      <a href="https://buy.stripe.com/3cIbJ283b5cV2wv4gp4Ni00" target="_blank" rel="noopener">
+        <span><strong>Done-for-you AI video &amp; funnel setup</strong><small>We build the system with you</small></span>
+        <span class="price">$1,500</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="offers">
+    <h2>Paid fast-track</h2>
+    <p class="sub">If you would rather not install Python, FFmpeg, and the rest yourself, these checkouts are open immediately. No follow required.</p>
+    <div class="offers">
+      <article class="offer">
+        <div class="tag">24h delivery</div>
+        <h3>$20 Custom Viral Thumbnail</h3>
+        <p>One custom thumbnail built for a short or video you already have.</p>
+        <a class="btn btn-primary" href="https://buy.stripe.com/3cI8wQ6Z7gVDfjhbIR4Ni02" target="_blank" rel="noopener">Order $20 thumbnail</a>
+      </article>
+      <article class="offer featured">
+        <div class="tag">24h delivery</div>
+        <h3>$50 Short-Form Edit or 3-Thumbnail Sprint</h3>
+        <p>One short-form edit, or three thumbnails, delivered in 24 hours.</p>
+        <a class="btn btn-primary" href="https://buy.stripe.com/fZudRadnv9tbefdbIR4Ni03" target="_blank" rel="noopener">Order $50 sprint</a>
+      </article>
+      <article class="offer">
+        <div class="tag">Done for you</div>
+        <h3>$1,500 AI Video &amp; Funnel Setup</h3>
+        <p>A done-for-you setup of the AI video workflow and the funnel around it.</p>
+        <a class="btn btn-gold" href="https://buy.stripe.com/3cIbJ283b5cV2wv4gp4Ni00" target="_blank" rel="noopener">Book $1,500 setup</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="free-kit">
+    <h2>Free DIY kit</h2>
+    <p class="sub">Two quick steps on X, then the repo, commands, walkthroughs, and checklist unlock on this device.</p>
+
+    <div class="gate" id="gate">
+      <div class="steps">
+        <div class="step">
+          <h3>Step 1 — Follow @GRDOFEDEN</h3>
+          <p>Open the profile in a new tab and follow. Optionally paste your X handle or the post you came from.</p>
+          <a class="btn btn-blue" id="followBtn" href="https://x.com/GRDOFEDEN" target="_blank" rel="noopener">Follow @GRDOFEDEN on X</a>
+          <label for="handle">Your X handle or post URL (optional)</label>
+          <input id="handle" type="text" autocomplete="off" placeholder="@yourhandle or https://x.com/...">
+        </div>
+        <div class="step">
+          <h3>Step 2 — Unlock</h3>
+          <p>After you open the follow link, or if you entered a handle or post URL, unlock the kit. This is a soft gate stored only in your browser.</p>
+          <button class="btn btn-primary" id="unlockBtn" type="button">I followed @GRDOFEDEN — Unlock Free Kit</button>
+          <p class="hint" id="gateHint" role="status"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kit" id="kit">
+      <div class="panel">
+        <h3>GitHub repo</h3>
+        <p class="note">Source: <a href="https://github.com/worksmart26/zero-cost-ai-video-engine" target="_blank" rel="noopener">github.com/worksmart26/zero-cost-ai-video-engine</a>. Needs Python 3.10+, Node.js 18+, and ffmpeg on your PATH.</p>
+        <pre><button class="copy" type="button" data-copy="qs1">Copy</button><code id="qs1">git clone https://github.com/worksmart26/zero-cost-ai-video-engine.git
+cd zero-cost-ai-video-engine
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+npm install
+python sfx.py</code></pre>
+        <pre><button class="copy" type="button" data-copy="qs2">Copy</button><code id="qs2">python pipeline.py --input raw.mp4 --cards examples/demo-cards.json --emphasis "FACELESS,30+ VIDEOS/MO" --output my-short.mp4
+
+python pipeline.py --faceless --audio voice.mp3 --cards examples/demo-cards.json --output faceless.mp4</code></pre>
+      </div>
+
+      <div class="panel">
+        <h3>Rumble walkthroughs · @FacelessWolfAI</h3>
+        <div class="videos">
+          <a href="https://rumble.com/v7khmo6-how-to-build-a-0mo-faceless-ai-channel-5-step-system.html" target="_blank" rel="noopener">
+            Short #1 · 48s
+            <small>How to build a $0/mo faceless AI channel — 5-step system</small>
+          </a>
+          <a href="https://rumble.com/v7kni9s-how-to-build-a-0mo-faceless-ai-video-channel-full-5-step-local-system.html" target="_blank" rel="noopener">
+            Long-form #1 · 6:46 full system
+            <small>How to build a $0/mo faceless AI video channel — full 5-step local system</small>
+          </a>
+          <a href="https://rumble.com/v7knjmc-the-0-ai-toolkit-funnel-behind-198k-view-x-posts-3-step-breakdown.html" target="_blank" rel="noopener">
+            Short #2 · toolkit funnel breakdown
+            <small>The $0 AI toolkit funnel behind 198K-view X posts — 3-step breakdown</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>5-step $0 local stack</h3>
+        <ol class="check">
+          <li><div><strong>Script with a local LLM</strong><span>Run Ollama or another local model and write the hook, beats, and on-screen lines. No paid script API required.</span></div></li>
+          <li><div><strong>Voiceover</strong><span>Generate narration locally. Edge-TTS is a free option; this repo also supports optional local Kokoro-82M.</span></div></li>
+          <li><div><strong>Captions with Whisper</strong><span>Use faster-whisper on CPU to get word timestamps, then burn punchy captions into the vertical cut.</span></div></li>
+          <li><div><strong>Render with FFmpeg / Remotion</strong><span>Assemble 1080×1920 shorts locally. This engine uses Remotion plus FFmpeg, with auto-editor for dead air.</span></div></li>
+          <li><div><strong>Distribute on Rumble and X</strong><span>Publish the finished short, link the kit or a paid offer, and keep the posting cadence honest and manual enough to stay within platform rules.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="offers-bottom">
+    <h2>Still want it done for you?</h2>
+    <p class="sub">Same three checkouts. Always unlocked.</p>
+    <div class="strip">
+      <a href="https://buy.stripe.com/3cI8wQ6Z7gVDfjhbIR4Ni02" target="_blank" rel="noopener">
+        <span><strong>Custom viral thumbnail · 24h</strong><small>Stripe checkout</small></span>
+        <span class="price">$20</span>
+      </a>
+      <a href="https://buy.stripe.com/fZudRadnv9tbefdbIR4Ni03" target="_blank" rel="noopener">
+        <span><strong>Short-form edit or 3 thumbnails · 24h</strong><small>Stripe checkout</small></span>
+        <span class="price">$50</span>
+      </a>
+      <a href="https://buy.stripe.com/3cIbJ283b5cV2wv4gp4Ni00" target="_blank" rel="noopener">
+        <span><strong>Done-for-you AI video &amp; funnel setup</strong><small>Stripe checkout</small></span>
+        <span class="price">$1,500</span>
+      </a>
+    </div>
+    <p class="note" style="margin-top:14px">No countdown timers. No income promises. The free kit is the code and the walkthroughs; results depend on the videos you actually publish.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Zero Protocol AI · <a href="https://x.com/GRDOFEDEN" target="_blank" rel="noopener">@GRDOFEDEN</a> · <a href="https://github.com/worksmart26/zero-cost-ai-video-engine" target="_blank" rel="noopener">GitHub repo</a></div>
+</footer>
+
+<script>
+(function () {
+  var KEY_STEP = "zp_kit_step1";
+  var KEY_OPEN = "zp_kit_unlocked";
+  var followBtn = document.getElementById("followBtn");
+  var unlockBtn = document.getElementById("unlockBtn");
+  var handle = document.getElementById("handle");
+  var hint = document.getElementById("gateHint");
+  var gate = document.getElementById("gate");
+  var kit = document.getElementById("kit");
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function showKit() {
+    kit.classList.add("open");
+    gate.style.display = "none";
+  }
+
+  followBtn.addEventListener("click", function () {
+    write(KEY_STEP, "1");
+    hint.textContent = "Follow link opened. Come back and tap unlock.";
+  });
+
+  unlockBtn.addEventListener("click", function () {
+    var entered = (handle.value || "").trim();
+    var stepped = read(KEY_STEP) === "1";
+    if (!stepped && !entered) {
+      hint.textContent = "Open “Follow @GRDOFEDEN on X” first, or enter your X handle or post URL.";
+      return;
+    }
+    write(KEY_OPEN, "1");
+    if (entered) write("zp_kit_handle", entered);
+    showKit();
+    kit.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  if (read(KEY_OPEN) === "1") showKit();
+
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      var text = el ? el.textContent : "";
+      function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1400); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text); done(); });
+      } else {
+        fallback(text); done();
+      }
+    });
+  });
+
+  function fallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
