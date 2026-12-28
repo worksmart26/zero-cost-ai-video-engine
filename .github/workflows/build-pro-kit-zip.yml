@@ -1,0 +1,39 @@
+name: Build Pro Kit zip
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pro-kit-src/**"
+      - ".github/workflows/build-pro-kit-zip.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zip
+        run: |
+          mkdir -p docs/downloads
+          rm -f docs/downloads/zero-cost-ai-video-pro-kit-v1.zip
+          cd pro-kit-src
+          zip -X -9 ../docs/downloads/zero-cost-ai-video-pro-kit-v1.zip \
+            README-START-HERE.md \
+            01-50-Viral-Faceless-Hooks-and-Scripts.md \
+            02-10-High-CTR-Thumbnail-Blueprints.md \
+            03-24h-Client-Sprint-Outreach-Playbook.md \
+            04-Remotion-Scene-Presets.json
+          cd ..
+          mkdir -p /tmp/unz && unzip -t docs/downloads/zero-cost-ai-video-pro-kit-v1.zip
+      - name: Commit zip
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/downloads/zero-cost-ai-video-pro-kit-v1.zip
+          if git diff --cached --quiet; then
+            echo "zip unchanged"
+            exit 0
+          fi
+          git commit -m "Add downloadable Pro Kit zip"
+          git push

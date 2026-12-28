@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Kit unlocked — Zero-Cost AI Video Engine</title>
+<meta name="description" content="Download the Zero-Cost AI Video Engine Pro Kit and follow the 5-minute quick start.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090d">
+<style>
+  :root {
+    --bg: #07090d; --card: #111722; --line: #222b3a; --text: #eef2f7;
+    --muted: #9aa6b8; --accent: #5ee0a0; --gold: #f0c36a; --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); line-height: 1.55;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(900px 420px at 10% -10%, rgba(240,195,106,.12), transparent 60%),
+      radial-gradient(700px 380px at 100% 0%, rgba(94,224,160,.10), transparent 55%),
+      var(--bg);
+  }
+  a { color: #7aa7ff; }
+  .wrap { width: min(820px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 56px; }
+  .eyebrow { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; margin: 10px 0 12px; letter-spacing: -0.03em; }
+  .lede { color: var(--muted); font-size: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 18px 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 999px; padding: 12px 18px; font-weight: 700; text-decoration: none;
+    background: var(--gold); color: #241a05;
+  }
+  ol { margin: 0; padding-left: 20px; }
+  li { margin: 8px 0; }
+  code { background: #080b10; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+  pre { background: #080b10; border: 1px solid var(--line); border-radius: 12px; padding: 14px; overflow: auto; font-size: 13px; color: #d7e2f0; }
+  .note { color: var(--muted); font-size: 14px; }
+  ul.files { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">Zero Protocol AI · @GRDOFEDEN</div>
+  <h1>Your Pro Kit is ready</h1>
+  <p class="lede">Zero-Cost AI Video Engine — Pro Kit. Download the zip, then use the quick start below. Keep this page if you need the file again.</p>
+
+  <section class="card">
+    <h2>Download</h2>
+    <p><a class="btn" href="downloads/zero-cost-ai-video-pro-kit-v1.zip" download="zero-cost-ai-video-pro-kit-v1.zip">Download zero-cost-ai-video-pro-kit-v1.zip</a></p>
+    <p class="note">The zip contains five files:</p>
+    <ul class="files">
+      <li><code>README-START-HERE.md</code> — 5-minute quick start</li>
+      <li><code>01-50-Viral-Faceless-Hooks-and-Scripts.md</code> — 50 hooks and 10 full scripts</li>
+      <li><code>02-10-High-CTR-Thumbnail-Blueprints.md</code> — 10 thumbnail blueprints</li>
+      <li><code>03-24h-Client-Sprint-Outreach-Playbook.md</code> — searches, pitches, delivery checklist</li>
+      <li><code>04-Remotion-Scene-Presets.json</code> — caption, color, and pacing presets</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5-minute quick start</h2>
+    <ol>
+      <li>Unzip the download and open <code>README-START-HERE.md</code>.</li>
+      <li>Pick one hook and one script from <code>01-50-Viral-Faceless-Hooks-and-Scripts.md</code>. Save the spoken lines as <code>narration.txt</code>.</li>
+      <li>If the engine is not installed:
+        <pre>git clone https://github.com/worksmart26/zero-cost-ai-video-engine.git
+cd zero-cost-ai-video-engine
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+npm install
+python sfx.py</pre>
+      </li>
+      <li>Build props without rendering yet:
+        <pre>python pipeline.py --faceless --tts-script narration.txt --cards examples/demo-cards.json --brand "YOUR BRAND" --props-only --output pro-kit-short.mp4</pre>
+      </li>
+      <li>Copy one preset’s <code>captionStyle</code>, <code>accent</code>, <code>cards</code>, and <code>punchIns</code> from <code>04-Remotion-Scene-Presets.json</code> into <code>work/&lt;job&gt;/props.json</code>. Keep the generated <code>captions</code>.</li>
+      <li>Render:
+        <pre>npx remotion render src/index.ts ShortFormReel renders/pro-kit-short.mp4 --props=work/&lt;job&gt;/props.json --codec=h264 --audio-codec=aac --pixel-format=yuv420p</pre>
+      </li>
+      <li>Make the cover from the thumbnail blueprints. Use the outreach playbook only for personal replies to people who asked for help.</li>
+    </ol>
+    <p class="note">No income is promised. The kit is templates and presets. Results depend on what you publish and who you contact.</p>
+  </section>
+
+  <p class="note"><a href="./">Back to the $0 AI Video Kit</a> · <a href="https://x.com/GRDOFEDEN" target="_blank" rel="noopener">@GRDOFEDEN</a></p>
+</main>
+</body>
+</html>

@@ -140,6 +140,9 @@
   ol.check span { color: var(--muted); font-size: 14px; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
   .note { font-size: 13px; color: var(--muted); }
+  .pro-kit-card { border-color: #6a5424; box-shadow: inset 0 0 0 1px rgba(240,195,106,.18); }
+  .pro-list { margin: 0; padding-left: 18px; color: var(--muted); }
+  .pro-list li { margin: 4px 0; }
   @media (min-width: 760px) {
     .strip { grid-template-columns: repeat(3, 1fr); }
     .offers { grid-template-columns: repeat(3, 1fr); }
@@ -281,6 +284,23 @@ python pipeline.py --faceless --audio voice.mp3 --cards examples/demo-cards.json
         </ol>
       </div>
     </div>
+  </section>
+
+  <section id="pro-kit">
+    <h2>$9 Instant Pro Kit</h2>
+    <p class="sub">The impulse upgrade after the free kit: the templates, scripts, and presets, delivered as an instant download. The $20, $50, and $1,500 options below are still the done-for-you services.</p>
+    <article class="offer featured pro-kit-card">
+      <div class="tag">Instant download · $9</div>
+      <h3>Zero-Cost AI Video Engine — Pro Kit</h3>
+      <p>50 faceless hook formulas, 10 full ~45-second scripts, 10 thumbnail blueprints with image prompts, the 24h client outreach playbook, and Remotion scene presets. Pay once on Stripe and the download page opens right after checkout.</p>
+      <ul class="pro-list">
+        <li>50 hook formulas + 10 full faceless scripts</li>
+        <li>10 thumbnail blueprints, prompts, and contrast pairs</li>
+        <li>X buyer-search queries and $20 / $50 / retainer pitch templates</li>
+        <li>5 dark-mode Remotion caption and pacing presets</li>
+      </ul>
+      <a class="btn btn-gold" href="https://buy.stripe.com/aFa28sgzH20J7QPaEN4Ni04" target="_blank" rel="noopener">Get the $9 Pro Kit — instant download</a>
+    </article>
   </section>
 
   <section id="offers-bottom">

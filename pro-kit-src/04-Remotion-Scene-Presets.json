@@ -1,0 +1,291 @@
+{
+  "kit": "Zero-Cost AI Video Engine — Pro Kit",
+  "version": "1.0",
+  "compatibleWith": "worksmart26/zero-cost-ai-video-engine ShortFormProps (src/types.ts)",
+  "howToApply": [
+    "Run pipeline.py with --props-only so it writes work/<job>/props.json.",
+    "Open that props.json. Keep mode, durationInSeconds, captions, audioSrc, and videoSrc.",
+    "Copy accent, captionStyle, brand, punchIns, and cards from one preset below into props.json.",
+    "If a preset card uses start/end beyond your duration, shorten end to durationInSeconds.",
+    "Render with: npx remotion render src/index.ts ShortFormReel renders/out.mp4 --props=work/<job>/props.json --codec=h264 --audio-codec=aac --pixel-format=yuv420p"
+  ],
+  "notes": {
+    "timesAreSeconds": true,
+    "captionWords": "captionStyle.maxWordsPerChunk is 1 to 3",
+    "cardTheme": "cards[].theme is light or dark",
+    "pipelineAccentDefault": "#e11d2e"
+  },
+  "presets": [
+    {
+      "id": "obsidian-mint",
+      "label": "Obsidian mint — default faceless explainer",
+      "accent": "#5ee0a0",
+      "brand": {
+        "text": "YOUR BRAND",
+        "top": 70
+      },
+      "captionStyle": {
+        "maxWordsPerChunk": 3,
+        "fontSize": 78,
+        "bottomOffset": 430,
+        "emphasisColor": "#5ee0a0",
+        "emphasisTextColor": "#062014",
+        "normalColor": "#ffffff",
+        "uppercase": true
+      },
+      "punchIns": [
+        {
+          "at": 1.2,
+          "scale": 1.1,
+          "hold": 0.9,
+          "ramp": 0.12,
+          "originX": 50,
+          "originY": 38
+        },
+        {
+          "at": 8,
+          "scale": 1.12,
+          "hold": 1,
+          "ramp": 0.12,
+          "originX": 50,
+          "originY": 40
+        }
+      ],
+      "cards": [
+        {
+          "start": 0.4,
+          "end": 6.5,
+          "url": "github.com/worksmart26/zero-cost-ai-video-engine",
+          "headline": "Local $0 stack",
+          "subheadline": "Script, voice, captions, render.",
+          "bullets": [
+            "No monthly editor bill",
+            "Word-synced captions",
+            "1080x1920 export"
+          ],
+          "cta": "Open the kit",
+          "accent": "#5ee0a0",
+          "theme": "dark",
+          "scroll": true
+        }
+      ],
+      "pacing": {
+        "targetDurationSeconds": 45,
+        "hookWindowSeconds": 2,
+        "cutSilenceMargin": "0.2s",
+        "captionChunkWords": 3
+      }
+    },
+    {
+      "id": "navy-signal",
+      "label": "Navy signal — tech breakdown",
+      "accent": "#7aa7ff",
+      "brand": {
+        "text": "YOUR BRAND",
+        "top": 70
+      },
+      "captionStyle": {
+        "maxWordsPerChunk": 2,
+        "fontSize": 84,
+        "bottomOffset": 450,
+        "emphasisColor": "#7aa7ff",
+        "emphasisTextColor": "#071018",
+        "normalColor": "#f4f7fb",
+        "uppercase": true
+      },
+      "punchIns": [
+        {
+          "at": 0.8,
+          "scale": 1.14,
+          "hold": 0.8,
+          "ramp": 0.1,
+          "originX": 50,
+          "originY": 36
+        }
+      ],
+      "cards": [
+        {
+          "start": 1,
+          "end": 8,
+          "url": "localhost/render",
+          "headline": "Word timestamps",
+          "subheadline": "Captions land on the spoken word.",
+          "bullets": [
+            "faster-whisper on CPU",
+            "1-2 words per beat",
+            "Highlight one word"
+          ],
+          "cta": "Check sync",
+          "accent": "#7aa7ff",
+          "theme": "dark"
+        }
+      ],
+      "pacing": {
+        "targetDurationSeconds": 45,
+        "hookWindowSeconds": 1.5,
+        "cutSilenceMargin": "0.15s",
+        "captionChunkWords": 2
+      }
+    },
+    {
+      "id": "gold-offer",
+      "label": "Gold offer — service or price short",
+      "accent": "#f0c36a",
+      "brand": {
+        "text": "YOUR BRAND",
+        "top": 64
+      },
+      "captionStyle": {
+        "maxWordsPerChunk": 3,
+        "fontSize": 80,
+        "bottomOffset": 420,
+        "emphasisColor": "#f0c36a",
+        "emphasisTextColor": "#241a05",
+        "normalColor": "#ffffff",
+        "uppercase": true
+      },
+      "punchIns": [
+        {
+          "at": 2,
+          "scale": 1.08,
+          "hold": 1.1,
+          "ramp": 0.14,
+          "originX": 50,
+          "originY": 42
+        }
+      ],
+      "cards": [
+        {
+          "start": 0.6,
+          "end": 7,
+          "url": "checkout",
+          "headline": "One clear offer",
+          "subheadline": "Say the deliverable, the price, and the deadline.",
+          "bullets": [
+            "$20 thumbnail",
+            "$50 short-form edit",
+            "24h delivery"
+          ],
+          "cta": "See the offer",
+          "accent": "#f0c36a",
+          "theme": "dark"
+        }
+      ],
+      "pacing": {
+        "targetDurationSeconds": 40,
+        "hookWindowSeconds": 2,
+        "cutSilenceMargin": "0.2s",
+        "captionChunkWords": 3
+      }
+    },
+    {
+      "id": "crimson-cut",
+      "label": "Crimson cut — fast hook, engine default accent",
+      "accent": "#e11d2e",
+      "brand": {
+        "text": "YOUR BRAND",
+        "top": 70
+      },
+      "captionStyle": {
+        "maxWordsPerChunk": 2,
+        "fontSize": 86,
+        "bottomOffset": 440,
+        "emphasisColor": "#e11d2e",
+        "emphasisTextColor": "#ffffff",
+        "normalColor": "#ffffff",
+        "uppercase": true
+      },
+      "punchIns": [
+        {
+          "at": 0.5,
+          "scale": 1.16,
+          "hold": 0.7,
+          "ramp": 0.08,
+          "originX": 50,
+          "originY": 35
+        },
+        {
+          "at": 4.5,
+          "scale": 1.12,
+          "hold": 0.8,
+          "ramp": 0.1,
+          "originX": 50,
+          "originY": 38
+        }
+      ],
+      "cards": [
+        {
+          "start": 0.3,
+          "end": 5.5,
+          "url": "edit/timeline",
+          "headline": "Cut the pause",
+          "subheadline": "Start on the first word.",
+          "bullets": [
+            "Remove leading silence",
+            "Keep a short breath",
+            "Do not clip syllables"
+          ],
+          "cta": "Tighten it",
+          "accent": "#e11d2e",
+          "theme": "dark"
+        }
+      ],
+      "pacing": {
+        "targetDurationSeconds": 30,
+        "hookWindowSeconds": 1.2,
+        "cutSilenceMargin": "0.12s",
+        "captionChunkWords": 2
+      }
+    },
+    {
+      "id": "light-card-contrast",
+      "label": "Light card on dark reel — product UI demo",
+      "accent": "#5ee0a0",
+      "brand": {
+        "text": "YOUR BRAND",
+        "top": 70
+      },
+      "captionStyle": {
+        "maxWordsPerChunk": 3,
+        "fontSize": 76,
+        "bottomOffset": 400,
+        "emphasisColor": "#5ee0a0",
+        "emphasisTextColor": "#062014",
+        "normalColor": "#ffffff",
+        "uppercase": false
+      },
+      "punchIns": [],
+      "cards": [
+        {
+          "start": 0.5,
+          "end": 7.3,
+          "url": "zero-protocol.ai/studio",
+          "headline": "Faceless short",
+          "subheadline": "Auto-cut. Word-synced captions. Motion cards.",
+          "bullets": [
+            "Dead air removed automatically",
+            "1-3 word synced captions",
+            "Animated browser UI cards"
+          ],
+          "cta": "Start building",
+          "theme": "light",
+          "width": 940,
+          "height": 820,
+          "top": 170
+        }
+      ],
+      "pacing": {
+        "targetDurationSeconds": 45,
+        "hookWindowSeconds": 2,
+        "cutSilenceMargin": "0.2s",
+        "captionChunkWords": 3
+      }
+    }
+  ],
+  "cliHints": {
+    "emphasisExample": "--emphasis \"FACELESS,24 HOURS,$0\"",
+    "facelessVoiceover": "python pipeline.py --faceless --audio voice.mp3 --cards examples/demo-cards.json --output faceless.mp4",
+    "facelessTts": "python pipeline.py --faceless --tts-script narration.txt --tts-voice af_heart --brand \"YOUR BRAND\" --props-only --output pro-kit-short.mp4",
+    "punchInsFlag": "--punch-ins '[{\"at\": 1.2, \"scale\": 1.1}]'"
+  }
+}
