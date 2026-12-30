@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francisco Miguel · AI UGC &amp; Short-Form Video Studio</title>
+  <meta name="description" content="Scroll-stopping AI UGC video ads for DTC brands, plus high-contrast YouTube thumbnails and vertical short-form edits for creators.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preload" as="image" href="studio-assets/ai-ugc-ecom-drama-poster.jpg">
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-2: #121214;
+      --card: #161618;
+      --line: rgba(244, 239, 230, 0.12);
+      --text: #f4efe6;
+      --muted: #b7b1a6;
+      --gold: #e2b15a;
+      --gold-2: #f0c97a;
+      --ink: #14110c;
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 11, 12, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      font-size: 0.98rem;
+    }
+    .brand span { color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 650;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-2); }
+    .btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
+    .hero { padding: 72px 0 36px; }
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-size: clamp(2.3rem, 5.4vw, 4.4rem);
+      margin: 0 0 18px;
+      max-width: 16ch;
+    }
+    .lede {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 62ch;
+      margin: 0 0 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
+    .pills li {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    section { padding: 56px 0; }
+    h2 {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin: 0 0 10px;
+    }
+    .section-lead { color: var(--muted); margin: 0 0 28px; max-width: 62ch; }
+    .reel {
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .player {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .player video { width: 100%; background: #000; }
+    .player.vertical video { aspect-ratio: 9 / 16; object-fit: cover; }
+    .player.wide video { aspect-ratio: 16 / 9; object-fit: cover; }
+    .caption { padding: 14px 16px 16px; }
+    .caption strong { display: block; font-size: 1rem; }
+    .caption p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .stack { display: grid; gap: 22px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .card .caption { padding-top: 12px; }
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .pkg {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .pkg.featured {
+      border-color: rgba(226, 177, 90, 0.7);
+      box-shadow: 0 0 0 1px rgba(226, 177, 90, 0.25), 0 18px 50px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(180deg, #1c1913 0%, #161618 42%);
+    }
+    .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--gold);
+      border-radius: 999px;
+      padding: 4px 9px;
+      margin-bottom: 14px;
+    }
+    .price {
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 2.6rem;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 0;
+    }
+    .pkg h3 { margin: 10px 0 6px; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .turn { color: var(--gold); font-size: 0.9rem; margin: 0 0 14px; }
+    .pkg ul { margin: 0 0 22px; padding: 0 0 0 18px; color: var(--muted); }
+    .pkg li { margin: 6px 0; }
+    .pkg .btn { margin-top: auto; width: 100%; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      counter-reset: step;
+    }
+    .step {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .step b {
+      display: block;
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .step p { margin: 0; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer a { color: var(--text); }
+    @media (max-width: 860px) {
+      .reel, .cards, .packages, .steps { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      .nav .btn { display: none; }
+      .brand { font-size: 0.92rem; }
+      .hero { padding-top: 48px; }
+      .player.vertical { max-width: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Francisco Miguel <span>· AI UGC &amp; Short-Form Video Studio</span></a>
+      <nav class="nav-links" aria-label="Studio">
+        <a href="#samples">Samples</a>
+        <a href="#packages">Packages</a>
+        <a class="btn btn-gold" href="mailto:franciscomiguel262626@gmail.com?subject=DTC%20AI%20UGC%20Test%20Sprint%20(%24250)&amp;body=Brand%20name%3A%0AHero%20product%20URL%3A%0AGoal%20or%20angle%3A">Start the $250 sprint</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">AI UGC · Thumbnails · Short-form</p>
+        <h1>Scroll-stopping video, delivered in 24–48 hours.</h1>
+        <p class="lede">AI UGC video ads for DTC brands — 48-hour delivery, zero product shipping — plus high-contrast YouTube thumbnails and vertical short-form edits for creators.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#packages">See packages</a>
+          <a class="btn btn-ghost" href="mailto:franciscomiguel262626@gmail.com?subject=DTC%20AI%20UGC%20Test%20Sprint%20(%24250)&amp;body=Brand%20name%3A%0AHero%20product%20URL%3A%0AGoal%20or%20angle%3A">Open the $250 sprint brief</a>
+        </div>
+        <ul class="pills">
+          <li>48-hour DTC ad delivery</li>
+          <li>No product shipping</li>
+          <li>24-hour creator turnaround</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="samples">
+      <div class="wrap">
+        <p class="eyebrow">Sample reel</p>
+        <h2>Watch the work inline.</h2>
+        <p class="section-lead">An unbranded ecommerce drama AI UGC ad, a YouTube thumbnail style reel, and preview cards for the ad, thumbnail, and short-form edit styles.</p>
+        <div class="reel">
+          <figure class="player vertical" style="margin:0">
+            <video controls playsinline preload="metadata" poster="studio-assets/ai-ugc-ecom-drama-poster.jpg">
+              <source src="studio-assets/ai-ugc-ecom-drama.mp4" type="video/mp4">
+            </video>
+            <figcaption class="caption">
+              <strong>AI UGC ecommerce drama ad</strong>
+              <p>Vertical sample. Story hook, product reveal, burned-in captions.</p>
+            </figcaption>
+          </figure>
+          <div class="stack">
+            <figure class="player wide" style="margin:0">
+              <video controls playsinline preload="metadata" poster="studio-assets/youtube-thumbnail-styles-poster.jpg">
+                <source src="studio-assets/youtube-thumbnail-styles.mp4" type="video/mp4">
+              </video>
+              <figcaption class="caption">
+                <strong>YouTube thumbnail styles</strong>
+                <p>High-contrast thumbnail concepts with a clear focal subject and a short hook.</p>
+              </figcaption>
+            </figure>
+            <figure class="player wide" style="margin:0">
+              <video controls playsinline preload="metadata" poster="studio-assets/ai-ugc-ecom-drama-landscape-poster.jpg">
+                <source src="studio-assets/ai-ugc-ecom-drama-landscape.mp4" type="video/mp4">
+              </video>
+              <figcaption class="caption">
+                <strong>Same AI UGC ad, landscape cut</strong>
+                <p>The ecommerce drama sample framed for a wider preview.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="studio-assets/cover-ai-ugc-ads.jpg" alt="AI UGC and ecommerce drama ads cover, 48 hour delivery" width="1280" height="720" loading="lazy">
+            <div class="caption">
+              <strong>AI UGC &amp; ecommerce drama ads</strong>
+              <p>Product-led ad creative for DTC brands.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="studio-assets/cover-youtube-thumbnails.jpg" alt="High-contrast YouTube thumbnails cover, 24 hour delivery" width="1280" height="720" loading="lazy">
+            <div class="caption">
+              <strong>High-contrast YouTube thumbnails</strong>
+              <p>Bold type, one focal face, readable at mobile size.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="studio-assets/cover-short-form-edits.jpg" alt="TikTok and Reels edits cover, hook and captions" width="1280" height="720" loading="lazy">
+            <div class="caption">
+              <strong>TikTok &amp; Reels edits</strong>
+              <p>Vertical short-form style with hook and captions.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="wrap">
+        <p class="eyebrow">Packages</p>
+        <h2>Three clear offers.</h2>
+        <p class="section-lead">Pick the thumbnail, the short-form or thumbnail sprint, or the DTC AI UGC test sprint.</p>
+        <div class="packages">
+          <article class="pkg">
+            <p class="price">$20</p>
+            <h3>Custom YouTube Thumbnail</h3>
+            <p class="turn">24h turnaround</p>
+            <ul>
+              <li>1 custom high-contrast thumbnail</li>
+              <li>Clean focal subject</li>
+              <li>Mobile-tested 2–3 word hook</li>
+              <li>1 revision</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/3cI8wQ6Z7gVDfjhbIR4Ni02">Order the $20 thumbnail</a>
+          </article>
+          <article class="pkg">
+            <p class="price">$50</p>
+            <h3>Short-Form Edit / 3-Thumbnail Sprint</h3>
+            <p class="turn">24h turnaround</p>
+            <ul>
+              <li>3 punchy vertical clips (TikTok/Reels/Shorts) OR 3 custom YouTube thumbnails</li>
+              <li>Clean captions</li>
+              <li>1 revision</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://buy.stripe.com/fZudRadnv9tbefdbIR4Ni03">Order the $50 sprint</a>
+          </article>
+          <article class="pkg featured">
+            <span class="tag">Featured</span>
+            <p class="price">$250</p>
+            <h3>DTC AI UGC Test Sprint</h3>
+            <p class="turn">48h delivery</p>
+            <ul>
+              <li>3 Meta/TikTok AI UGC ad variations for your hero product</li>
+              <li>Clean captions</li>
+              <li>1 revision round</li>
+              <li>Zero units shipped</li>
+            </ul>
+            <a class="btn btn-gold" href="mailto:franciscomiguel262626@gmail.com?subject=DTC%20AI%20UGC%20Test%20Sprint%20(%24250)&amp;body=Brand%20name%3A%0AHero%20product%20URL%3A%0AGoal%20or%20angle%3A">Brief the $250 sprint</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps.</h2>
+        <div class="steps" style="margin-top:28px">
+          <div class="step">
+            <b>01</b>
+            <h3>Send product/video link</h3>
+            <p>Share the hero product URL, channel, or footage, plus the angle you want.</p>
+          </div>
+          <div class="step">
+            <b>02</b>
+            <h3>We produce in 24–48h</h3>
+            <p>Thumbnails and short-form edits in 24 hours. DTC AI UGC test sprints in 48 hours.</p>
+          </div>
+          <div class="step">
+            <b>03</b>
+            <h3>Review &amp; launch</h3>
+            <p>Review the cut, use the included revision, and publish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>Francisco Miguel · AI UGC &amp; Short-Form Video Studio</div>
+      <div><a href="mailto:franciscomiguel262626@gmail.com">franciscomiguel262626@gmail.com</a></div>
+      <div><a href="https://francisco5682.gumroad.com/l/zero-cost-ai-video-pro-kit">$9 Pro Kit</a></div>
+    </div>
+  </footer>
+</body>
+</html>
